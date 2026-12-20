@@ -2,6 +2,7 @@ import {chromium} from 'playwright-core';
 import {strict as assert} from 'node:assert';
 import {pathToFileURL} from 'node:url';
 import {categories,questions} from './src/questions.js';
+import {testAdmin} from './test-admin.mjs';
 
 const browser = await chromium.launch({channel:process.env.BROWSER || 'msedge',headless:true});
 const errors = [];
@@ -98,6 +99,7 @@ try {
   assert.equal(await find('.tile:disabled').count(),34);
   assert.deepEqual(errors,[]);
   console.log('Offline game passed, including 35 questions, timer, teams, scoring, reload, undo and final ranking.');
+  await testAdmin(browser);
 } finally {
   await browser.close();
 }

@@ -1,4 +1,10 @@
 const shapes = {
+  layers: '<path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/>',
+  sliders: '<path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/>',
+  trash: '<path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/>',
+  download: '<path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/>',
+  upload: '<path d="M12 15V3m-5 5 5-5 5 5M3 15v5h18v-5"/>',
+  edit: '<path d="M4 16 17 3l4 4L8 20l-5 1ZM14 6l4 4"/>',
   users: '<circle cx="9" cy="8" r="3.6"/><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5q4 1 4 5"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
   smile: '<circle cx="12" cy="12" r="9"/><path d="M9 9v1m6-1v1m-6.5 4.5q3.5 4 7 0"/>',

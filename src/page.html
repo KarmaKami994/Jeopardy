@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071437">
 <title>MEYERS CHRISTMAS JEOPARDY</title>
-<style>/*STYLE*/</style>
+<style id="theme">/*STYLE*/</style>
 </head>
 <body>
 <div class="village" aria-hidden="true"></div>
@@ -22,6 +22,11 @@
   </h1>
   <form class="panel" id="settings">
     <div class="crest" data-icon="snow"></div>
+    <div class="setPicker">
+      <span data-icon="layers"></span>
+      <select id="setChoice" aria-label="Fragenset für diese Runde"></select>
+      <button type="button" class="manage"><span data-icon="sliders"></span>Admin</button>
+    </div>
     <h2><span data-icon="users"></span> Teams</h2>
     <div id="teams"></div>
     <fieldset>
@@ -47,6 +52,7 @@
     <button id="undo" title="Rückgängig (Z)"><span data-icon="undo"></span>Rückgängig</button>
     <button id="stats"><span data-icon="stats"></span>Statistiken</button>
     <button id="ranking"><span data-icon="cup"></span>Rangliste</button>
+    <button class="manage"><span data-icon="sliders"></span>Admin</button>
   </footer>
 </main>
 <dialog id="question" aria-labelledby="clue">
@@ -73,6 +79,57 @@
     <button class="primary" id="confirm" hidden>Neues Spiel</button>
   </div>
 </dialog>
-<script>/*SCRIPT*/</script>
+<dialog id="admin" aria-labelledby="adminTitle">
+  <div class="adminHead">
+    <h2 id="adminTitle"></h2>
+    <button id="leaveAdmin" data-icon="x" aria-label="Schliessen"></button>
+  </div>
+  <section id="library">
+    <p id="nextRound" hidden>Änderungen gelten ab der nächsten Runde.</p>
+    <div class="bar">
+      <button id="newSet" class="goldButton"><span data-icon="plus"></span>Neues Set</button>
+      <button id="importSet"><span data-icon="upload"></span>JSON importieren</button>
+    </div>
+    <div id="setList"></div>
+    <div class="fileSave">
+      <p id="storageHint"></p>
+      <button id="saveHTML" class="positive"><span data-icon="download"></span>Spiel als HTML speichern</button>
+    </div>
+  </section>
+  <section id="importer" hidden>
+    <input type="file" id="jsonFile" accept=".json,application/json" hidden>
+    <div class="bar">
+      <button id="chooseFile"><span data-icon="upload"></span>JSON-Datei wählen</button>
+      <button id="example"><span data-icon="download"></span>Vorlage laden</button>
+    </div>
+    <label>Oder JSON hier einfügen<textarea id="jsonText" rows="9" spellcheck="false" placeholder='{"name": "Weihnachten", "categories": […]}'></textarea></label>
+    <div class="bar">
+      <button class="cancelAdmin">Abbrechen</button>
+      <button id="readJson" class="goldButton">Set importieren</button>
+    </div>
+  </section>
+  <section id="editor" hidden>
+    <label>Set-Name<input id="setName" placeholder="z. B. Weihnachtsabend"></label>
+    <div class="categoryBar">
+      <b id="categoryCount"></b>
+      <button id="addCategory"><span data-icon="plus"></span>Kategorie hinzufügen</button>
+    </div>
+    <div id="categoryTabs"></div>
+    <div class="categoryBar">
+      <input id="categoryName" aria-label="Kategoriename" placeholder="Kategoriename">
+      <button id="deleteCategory" data-icon="trash" title="Kategorie löschen" aria-label="Kategorie löschen"></button>
+    </div>
+    <p>Leere Zeilen werden ausgelassen.</p>
+    <div id="slots"></div>
+    <div class="bar">
+      <button class="cancelAdmin">Abbrechen</button>
+      <button id="saveSet" class="goldButton">Set speichern</button>
+    </div>
+  </section>
+  <p id="feedback" role="status" hidden></p>
+</dialog>
+<script type="application/json" id="embedded">/*SETS*/</script>
+<!--LICENSES-->
+<script id="app">/*SCRIPT*/</script>
 </body>
 </html>

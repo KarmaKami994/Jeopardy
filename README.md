@@ -1,12 +1,27 @@
 # MEYERS CHRISTMAS JEOPARDY
 
-Version 2.0 für zwei bis sechs Teams
+Version 2.1 für zwei bis sechs Teams
 
 ## Spielen
 
 1. [index.html auf GitHub öffnen](https://github.com/KarmaKami994/Jeopardy/blob/main/index.html) und oben rechts **Download raw file** wählen.
 2. Die heruntergeladene `index.html` per Doppelklick in einem aktuellen Browser öffnen. Die Datei enthält das gesamte Spiel, einschliesslich Three.js, Schriften und Winterdorf. Es braucht weder Internet noch einen Server.
-3. Teamnamen eintragen, Zeit und Optionen wählen und **Spiel starten** drücken. Ton und Vollbild befinden sich oben rechts.
+3. Fragenset auswählen, Teamnamen eintragen, Zeit und Optionen wählen und **Spiel starten** drücken. Ton und Vollbild befinden sich oben rechts.
+
+## Fragensets
+
+- **Admin → Neues Set** öffnet den Editor. Gib dem Set einen Namen und erstelle bis zu sieben Kategorien. Pro Kategorie ist eine Frage je Punktwert möglich (100, 200, 300, 400, 500). Jede Kategorie braucht mindestens eine Frage mit Antwort. Leere Zeilen kannst du überspringen.
+- **Admin → JSON importieren** nimmt eine Datei oder eingefügten JSON-Text an. Eine [Vorlage](vorlage.json) gibt es auch direkt im Spiel. Gleichnamige Importe erhalten einen Nummernzusatz.
+- **Bearbeiten** öffnet ein bestehendes Set. Der Pfeil lädt ein einzelnes Set als JSON herunter. Der Papierkorb löscht es nach Bestätigung. Eine laufende Runde behält ihre Fragen bis zum nächsten Spiel.
+- **Spiel als HTML speichern** schreibt alle aktuellen Sets samt Spiel in eine einzelne offline nutzbare Datei. Im Speicherdialog kannst du die bisherige HTML-Datei ersetzen oder einen neuen Namen wählen. Bei einem automatischen Download öffnest du anschliessend die neue Datei.
+
+**Wichtig** — Nach dem Bearbeiten, Importieren oder Löschen bleiben Änderungen zunächst im Browser, sofern lokaler Speicher erlaubt ist. Speichere die HTML-Datei erneut, bevor du sie weitergibst oder auf einem anderen Gerät öffnest. Die Datei enthält die Fragensets und die Auswahl für die nächste Runde. Teamnamen und Spielstände bleiben im Browser.
+
+### Fragenset im Chat erstellen lassen
+
+Hänge die Vorlage an und passe diese Bitte an dein Thema an.
+
+> Erstelle eine JSON-Datei im Format der Vorlage für eine Weihnachtsrunde auf Deutsch. Erstelle sieben Kategorien mit je fünf Fragen. Verwende pro Kategorie die Zahlen 100, 200, 300, 400 und 500 je einmal als points. Je mehr Punkte, desto schwieriger die Frage. Formuliere jeweils eine kurze, eindeutige Antwort.
 
 **Richtig** vergibt die Punkte, schliesst das Feld für weitere Versuche und wechselt das Team. Die Lösung lässt sich anschliessend einblenden. **Falsch** wechselt das Team und lässt das Feld offen. Im Kids-Modus entfällt der Punktabzug. Bei aktivierten Daily Doubles zählen zwei zufällig ausgewählte Felder doppelt. Der Timer dient als Hinweis. Die Spielleitung entscheidet auch bei abgelaufener Zeit.
 
@@ -20,7 +35,7 @@ Das Spiel speichert die Partie lokal, sofern der Browser dies zulässt. Am beste
 
 ## Änderungen am Spiel
 
-Die sieben Kategorien und 35 Fragen aus Version 1 stehen in [src/questions.js](src/questions.js). Pro Kategorie gibt es fünf Fragen. Nach Änderungen die HTML-Datei mit Node.js und npm neu erstellen.
+Die sieben Kategorien und 35 Fragen der Originalrunde stehen in [src/questions.js](src/questions.js). Nur für Änderungen am Programm braucht es Node.js und npm. Ein Build überschreibt die `index.html` mit der Originalrunde. Sichere eigene Sets vorher als separate HTML-Datei oder JSON.
 
 ```sh
 npm ci

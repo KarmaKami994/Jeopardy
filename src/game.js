@@ -1,4 +1,5 @@
-import {categories, questions} from './questions.js';
+import {currentSet, originalSet, initSets} from './admin.js';
+import {makeBoard, validateSet} from './sets.js';
 import {icon, badges} from './icons.js';
 import {startWinter} from './winter.js';
 
@@ -11,10 +12,9 @@ const create = (tag, parent, content, className) => {
   return node;
 };
 document.querySelectorAll('[data-icon]').forEach(node => node.innerHTML = icon(node.dataset.icon));
-const cards = questions[categories[0]].flatMap((_, row) =>
-  categories.map(category => ({category, ...questions[category][row]}))
-);
-const key = 'meyers-christmas-2';
+let boardData, cards;
+const key = originalSet ? 'meyers-christmas-2' : 'meyers-game:' + location.pathname + ':' +
+  JSON.parse(el('embedded').textContent).revision;
 let names = ['Team Alpha','Team Beta','Team Gamma','Team Delta','Team Epsilon'];
 let game, openCard, timer, sound = true, audio;
 const history = [];
@@ -103,12 +103,16 @@ for (const time of [0,15,30,45,60]) {
 }
 el('settings').onsubmit = event => {
   event.preventDefault();
+  if (!currentSet()) return;
+  boardData = makeBoard(currentSet());
+  cards = boardData.cards;
   const slots = cards.map((_, i) => i);
   const draw = () => slots.splice(Math.floor(Math.random() * slots.length), 1)[0];
   game = {
+    set:currentSet(),
     teams:names.map((name,i) => ({name:name.trim() || 'Team ' + (i+1), score:0, right:0, wrong:0, won:0, lost:0})),
     current:0, done:[], kids:el('kids').checked, time:Number(new FormData(event.target).get('time')),
-    doubles:el('doubles').checked ? [draw(), draw()] : []
+    doubles:el('doubles').checked ? Array.from({length:Math.min(cards.length,2)},draw) : []
   };
   history.length = 0;
   effect('tap');
@@ -139,10 +143,17 @@ function render() {
   el('count').textContent = done.length + ' / ' + cards.length + ' Fragen';
   el('undo').disabled = !history.length;
   const board = el('board');
+  const {categories,cells} = boardData;
   board.replaceChildren();
   board.style.setProperty('--columns', categories.length);
+  board.style.setProperty('--rows', cells.length/categories.length);
   categories.forEach(category => create('div', board, category, 'category'));
-  cards.forEach((card,i) => {
+  cells.forEach(i => {
+    if (i === null) {
+      create('div',board,null,'blank').setAttribute('aria-hidden','true');
+      return;
+    }
+    const card = cards[i];
     const button = create('button', board, card.points, 'tile');
     button.disabled = done.includes(i);
     if (button.disabled) button.innerHTML = icon(game.doubles.includes(i) ? 'star' : 'check');
@@ -291,15 +302,21 @@ el('screen').onclick = async () => {
 };
 document.onfullscreenchange = () => el('screen').innerHTML = icon(document.fullscreenElement ? 'shrink' : 'expand');
 document.addEventListener('keydown', event => {
-  if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || event.target.tagName === 'INPUT') return;
+  if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || event.target.matches('input,textarea,select') || el('admin').open) return;
   if (event.key.toLowerCase() === 'f' && document.fullscreenEnabled) el('screen').click();
   if (event.key.toLowerCase() === 'z' && game && !document.querySelector('dialog[open]')) el('undo').click();
 });
 
+initSets();
 try {
   const saved = JSON.parse(localStorage.getItem(key));
   sound = saved?.sound ?? true;
-  if (saved?.game?.teams?.length && saved.game.done.every(i => cards[i])) game = saved.game;
+  if (saved?.game?.teams?.length) {
+    saved.game.set = validateSet(saved.game.set || originalSet);
+    boardData = makeBoard(saved.game.set);
+    cards = boardData.cards;
+    if (saved.game.done.every(i => cards[i])) game = saved.game;
+  }
 } catch { /* Start without a saved game. */ }
 updateSound();
 render();

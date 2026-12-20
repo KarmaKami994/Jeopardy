@@ -1,0 +1,35 @@
+{
+  "name": "Winterrunde",
+  "categories": [
+    {
+      "name": "Winter",
+      "questions": [
+        {
+          "points": 100,
+          "question": "Wie heisst gefrorenes Wasser?",
+          "answer": "Eis"
+        },
+        {
+          "points": 300,
+          "question": "Wie viele Arme hat ein typischer Schneekristall?",
+          "answer": "Sechs"
+        }
+      ]
+    },
+    {
+      "name": "Weihnachten",
+      "questions": [
+        {
+          "points": 100,
+          "question": "In welchem Monat ist Heiligabend?",
+          "answer": "Dezember"
+        },
+        {
+          "points": 500,
+          "question": "Auf welchen Wochentag fällt der 26. Dezember, wenn der vierte Advent am 24. Dezember ist?",
+          "answer": "Dienstag"
+        }
+      ]
+    }
+  ]
+}
