@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071437">
+<title>MEYERS CHRISTMAS JEOPARDY</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<div class="village" aria-hidden="true"></div>
+<canvas id="winter" aria-hidden="true"></canvas>
+<nav aria-label="Anzeige und Ton">
+  <button id="sound" aria-label="Ton" title="Ton ein- oder ausschalten"></button>
+  <button id="screen" aria-label="Vollbild" title="Vollbild (F)" data-icon="expand"></button>
+</nav>
+<main id="setup">
+  <h1 class="logo">
+    <span class="meyers"><i></i>MEYERS<i></i></span>
+    <span class="christmas">CHRISTMAS</span>
+    <span class="jeopardy">JEOPARDY</span>
+  </h1>
+  <form class="panel" id="settings">
+    <div class="crest" data-icon="snow"></div>
+    <h2><span data-icon="users"></span> Teams</h2>
+    <div id="teams"></div>
+    <fieldset>
+      <legend><span data-icon="clock"></span> Zeit pro Frage</legend>
+      <div id="times"></div>
+    </fieldset>
+    <div class="options">
+      <label title="Bei einer falschen Antwort gibt es keine Minuspunkte."><span data-icon="smile"></span>Kids-Modus<input type="checkbox" id="kids" role="switch"></label>
+      <label title="Zwei zufällige Fragen zählen doppelt."><span data-icon="star"></span>Daily Doubles<input type="checkbox" id="doubles" role="switch" checked></label>
+    </div>
+    <button class="primary start"><span data-icon="play"></span>Spiel starten</button>
+  </form>
+</main>
+<main id="game" hidden>
+  <header><div class="brand">MEYERS <b>CHRISTMAS JEOPARDY</b></div>
+    <label class="kidsOption">Kids-Modus<input type="checkbox" id="boardKids" role="switch"></label>
+  </header>
+  <section id="scores" aria-label="Punktestand" aria-live="polite"></section>
+  <div class="status"><strong id="turn"></strong><progress id="progress"></progress><span id="count"></span></div>
+  <section id="board" aria-label="Fragen auswählen"></section>
+  <footer>
+    <button id="reset"><span data-icon="reset"></span>Neues Spiel</button>
+    <button id="undo" title="Rückgängig (Z)"><span data-icon="undo"></span>Rückgängig</button>
+    <button id="stats"><span data-icon="stats"></span>Statistiken</button>
+    <button id="ranking"><span data-icon="cup"></span>Rangliste</button>
+  </footer>
+</main>
+<dialog id="question" aria-labelledby="clue">
+  <button class="close" data-icon="x" aria-label="Schliessen"></button>
+  <div id="category"></div>
+  <div id="points"></div>
+  <div id="clock"><b id="seconds"></b></div>
+  <h2 id="clue"></h2>
+  <div id="answer" hidden></div>
+  <div class="actions" id="judge">
+    <button class="positive" id="correct"><span data-icon="check"></span>Richtig</button>
+    <button class="primary" id="wrong"><span data-icon="x"></span>Falsch</button>
+  </div>
+  <button class="goldButton" id="reveal" hidden>Antwort zeigen</button>
+  <button class="goldButton close" id="next" hidden>Weiter</button>
+</dialog>
+<dialog id="info" aria-labelledby="infoTitle">
+  <button class="close" data-icon="x" aria-label="Schliessen"></button>
+  <div id="emblem"></div>
+  <h2 id="infoTitle"></h2>
+  <div id="details"></div>
+  <div class="actions">
+    <button class="close" id="back">Zurück zum Spiel</button>
+    <button class="primary" id="confirm" hidden>Neues Spiel</button>
+  </div>
+</dialog>
+<script>/*SCRIPT*/</script>
+</body>
+</html>
