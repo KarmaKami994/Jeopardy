@@ -1,8 +1,32 @@
 import {chromium} from 'playwright-core';
 import {strict as assert} from 'node:assert';
 import {pathToFileURL} from 'node:url';
+import {readFileSync} from 'node:fs';
 import {categories,questions} from './src/questions.js';
 import {testAdmin} from './test-admin.mjs';
+
+const family = JSON.parse(readFileSync('wissen-ist-glueckssache.json','utf8'));
+const notes = readFileSync('Meyers-Jeopardy-Moderationsblatt.txt','utf8').replace(/\s+/g,' ');
+async function playBoard(page) {
+  return page.evaluate(async()=>{
+    const select = selector => document.querySelector(selector);
+    const plays=[];
+    while (select('.tile:enabled')) {
+      select('.tile:enabled').click();
+      const clue=select('#clue').textContent;
+      const points=select('#points').textContent;
+      select('#correct').click();
+      select('#reveal').click();
+      const answer=select('#answer').textContent;
+      const closed=new Promise(resolve=>select('#question').addEventListener('close',resolve,{once:true}));
+      select('#next').click();
+      await closed;
+      plays.push({clue,points,answer});
+      if (plays.length>35) throw Error('Card remained open');
+    }
+    return plays;
+  });
+}
 
 const browser = await chromium.launch({channel:process.env.BROWSER || 'msedge',headless:true});
 const errors = [];
@@ -18,6 +42,8 @@ try {
   await page.goto(pathToFileURL('index.html').href);
   await page.evaluate(()=>document.fonts.ready);
   assert.equal(await page.title(),'MEYERS CHRISTMAS JEOPARDY');
+  assert.equal(await find('#setChoice option:checked').textContent(),family.name);
+  await find('#setChoice').selectOption({label:'Originalrunde'});
   await click('#sound');
   await click('.add');
   assert.equal(await find('.team').count(),6);
@@ -62,24 +88,7 @@ try {
   await page.keyboard.press('Escape');
 
   // Play every card, checking that displayed content and awards match the data.
-  const results=await page.evaluate(async()=>{
-    const select = selector => document.querySelector(selector);
-    const plays=[];
-    while (select('.tile:enabled')) {
-      select('.tile:enabled').click();
-      const clue=select('#clue').textContent;
-      const points=select('#points').textContent;
-      select('#correct').click();
-      select('#reveal').click();
-      const answer=select('#answer').textContent;
-      const closed=new Promise(resolve=>select('#question').addEventListener('close',resolve,{once:true}));
-      select('#next').click();
-      await closed;
-      plays.push({clue,points,answer});
-      if (plays.length>35) throw Error('Card remained open');
-    }
-    return plays;
-  });
+  const results=await playBoard(page);
   const totals=[0,0];
   assert.equal(results.length,35);
   assert.equal(results.filter(r=>r.points.includes('Daily Double')).length,2);
@@ -97,6 +106,27 @@ try {
   await click('#back');
   await click('#undo');
   assert.equal(await find('.tile:disabled').count(),34);
+  await click('#reset');
+  await click('#confirm');
+  await find('#setChoice').selectOption({label:family.name});
+  await click('#doubles');
+  await page.setViewportSize({width:1366,height:768});
+  await click('.start');
+  assert.deepEqual(await find('.category').allTextContents(),family.categories.map(c=>c.name));
+  assert.equal(await find('.blank').count(),0);
+  const plays=await playBoard(page);
+  assert.equal(plays.length,25);
+  plays.forEach(({clue,points,answer},i)=>{
+    const col=i%5;
+    const card=family.categories[col].questions[Math.floor(i/5)];
+    assert.equal(clue,card.question);
+    assert.equal(points,card.points+' Punkte');
+    assert.equal(answer,card.answer);
+    assert.ok(notes.includes((col+1)+'.'+card.points+' '+clue+' ANTWORT '+answer));
+  });
+  assert.equal(await find('#infoTitle').textContent(),'Endstand');
+  assert.equal(Number(await score(0))+Number(await score(1)),7500);
+  console.log('Wissen ist Glückssache passed, all 25 cards match the moderation sheet.');
   assert.deepEqual(errors,[]);
   console.log('Offline game passed, including 35 questions, timer, teams, scoring, reload, undo and final ranking.');
   await testAdmin(browser);

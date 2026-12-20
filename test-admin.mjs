@@ -38,6 +38,22 @@ export async function testAdmin(browser) {
   }
   try {
     const p = await open('index.html');
+    // Simulate an existing v2.1 library with a custom set and no original.
+    await p.evaluate(set => {
+      localStorage.setItem('meyers-sets:' + location.pathname, JSON.stringify({
+        sets:[set],selected:0,revisions:['original']
+      }));
+    },{...sample,name:'Private Runde'});
+    await p.reload();
+    assert.deepEqual(await p.locator('#setChoice option').allTextContents(),['Private Runde','Wissen ist Glückssache']);
+    assert.equal(await p.textContent('#setChoice option:checked'),'Wissen ist Glückssache');
+    p.on('dialog',d=>d.accept());
+    await p.click('#setup .manage');
+    await p.click('.setRow:last-child button:last-child');
+    await p.reload();
+    assert.deepEqual(await p.locator('#setChoice option').allTextContents(),['Private Runde']);
+    await p.evaluate(()=>localStorage.removeItem('meyers-sets:' + location.pathname));
+    await p.reload();
     await p.click('#setup .manage');
     await p.click('#newSet');
     await p.fill('#setName','Familie');
@@ -68,14 +84,15 @@ export async function testAdmin(browser) {
     await p.waitForFunction(()=>document.getElementById('jsonText').value.length > 0);
     await p.click('#readJson');
     assert.equal(await p.textContent('#setChoice option:checked'),sample.name+' (2)');
-    p.on('dialog',d=>d.accept());
     await p.click('.setRow:last-child button:last-child');
+    await p.click('.setRow:first-child button:last-child');
     await p.click('.setRow:first-child button:last-child');
     assert.equal(await p.locator('.setRow').count(),2);
     const portable = join(dir,'spiel.html');
     await download(p,'#saveHTML',portable);
     const html = await readFile(portable,'utf8');
     assert.ok(!html.includes('Mica aka 2 Short'));
+    assert.ok(!html.includes('Wickelfisch'));
     assert.ok(!html.includes(unsafe));
     const fresh = await open(portable);
     assert.equal(await fresh.locator('#setChoice option').count(),2);

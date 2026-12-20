@@ -27,8 +27,11 @@ const {outputFiles} = await build({
 const original = validateSet({
   name:'Originalrunde', categories:categories.map(name => ({name, questions:questions[name]}))
 });
+const family = validateSet(JSON.parse(read('wissen-ist-glueckssache.json')));
 const page = template
-  .replace('/*SETS*/', () => encodeLibrary({revision:'original', selected:0, sets:[original]}))
+  .replace('/*SETS*/', () => encodeLibrary({
+    revision:'wissen-2026', previousRevision:'original', selected:1, sets:[original,family]
+  }))
   .replace('/*STYLE*/', () => css)
   .replace('/*SCRIPT*/', () => outputFiles[0].text.replace(/<\/script/gi, '<\\/script'));
 writeFileSync('index.html', page);

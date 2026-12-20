@@ -1,0 +1,155 @@
+{
+  "name": "Wissen ist Glückssache",
+  "categories": [
+    {
+      "name": "Geografie",
+      "questions": [
+        {
+          "points": 100,
+          "question": "Du bist im Urlaub in Rom, läufst ein paar Schritte und hast plötzlich Italien und die EU verlassen. In welchem Staat befindest du dich?",
+          "answer": "Vatikanstadt"
+        },
+        {
+          "points": 200,
+          "question": "Du stehst nach einigen Gläsern Glühwein exakt auf dem geografischen Nordpol. Egal, in welche Richtung du losläufst, es ist immer dieselbe Himmelsrichtung. Welche?",
+          "answer": "Süden"
+        },
+        {
+          "points": 300,
+          "question": "In welchem unserer Nachbarländer gab es bis Ende 2020 eine Ortschaft namens «Fucking», deren Ortsschilder immer wieder gestohlen wurden?",
+          "answer": "Österreich"
+        },
+        {
+          "points": 400,
+          "question": "Mit welchem Land teilt Frankreich seine längste gemeinsame Landgrenze?",
+          "answer": "Brasilien"
+        },
+        {
+          "points": 500,
+          "question": "In Baarle kann dein Schlafzimmer in Belgien und deine Küche in den Niederlanden liegen. Welcher Teil deines Hauses entscheidet normalerweise darüber, in welchem Land du offiziell wohnst?",
+          "answer": "Die Haustür"
+        }
+      ]
+    },
+    {
+      "name": "Wissenschaft",
+      "questions": [
+        {
+          "points": 100,
+          "question": "Bei welchem Gemüse kann man unter Umständen noch Stunden nach dem Abendessen auf dem WC riechen, was es zu essen gab?",
+          "answer": "Spargel"
+        },
+        {
+          "points": 200,
+          "question": "Welcher Muskel ist hauptsächlich dafür verantwortlich, wenn du während einer romantischen Liebeserklärung plötzlich Schluckauf bekommst?",
+          "answer": "Das Zwerchfell"
+        },
+        {
+          "points": 300,
+          "question": "Weshalb klingt deine eigene Stimme auf einer WhatsApp-Sprachnachricht plötzlich so fremd? Welcher zusätzliche Übertragungsweg fehlt beim Anhören?",
+          "answer": "Die Knochenleitung"
+        },
+        {
+          "points": 400,
+          "question": "Welches Gas ist hauptsächlich für den typischen Geruch nach faulen Eiern verantwortlich, wenn jemand nach dem Weihnachtsessen einen fahren lässt?",
+          "answer": "Schwefelwasserstoff (H₂S)"
+        },
+        {
+          "points": 500,
+          "question": "Zwei Wissenschaftler isolierten erstmals das Material Graphen und erhielten für ihre Forschung später den Physik-Nobelpreis. Welchen gewöhnlichen Büroartikel verwendeten sie dafür?",
+          "answer": "Klebeband"
+        }
+      ]
+    },
+    {
+      "name": "Fun & Freaky",
+      "questions": [
+        {
+          "points": 100,
+          "question": "Jedes Jahr im August treffen sich Tausende Menschen im spanischen Buñol, um sich gegenseitig mit welchem Lebensmittel zu bewerfen?",
+          "answer": "Tomaten"
+        },
+        {
+          "points": 200,
+          "question": "In Finnland findet jährlich die Weltmeisterschaft im Frauentragen statt. Die Gewinner erhalten das Körpergewicht der getragenen Frau in welchem Produkt?",
+          "answer": "Bier"
+        },
+        {
+          "points": 300,
+          "question": "Die Amerikanerin Kimberly Winter stellte im März 2026 einen Guinness-Weltrekord auf. Welches menschliche Körpergeräusch brachte sie auf unglaubliche 108 Dezibel?",
+          "answer": "Einen Rülpser"
+        },
+        {
+          "points": 400,
+          "question": "Die erste Webcam der Welt wurde an der Universität Cambridge eingerichtet. Welchen völlig unspektakulären Gegenstand wollten die Forscher damit überwachen?",
+          "answer": "Eine Kaffeekanne"
+        },
+        {
+          "points": 500,
+          "question": "Der amerikanische Arzt Donald Unger machte über 60 Jahre lang täglich etwas mit seiner linken Hand, mit seiner rechten jedoch absichtlich nie. Welche Angewohnheit wollte er wissenschaftlich untersuchen?",
+          "answer": "Er liess die Fingerknöchel knacken"
+        }
+      ]
+    },
+    {
+      "name": "Bisch Schwizer?",
+      "questions": [
+        {
+          "points": 100,
+          "question": "Du sitzt gemütlich beim Fondue und plötzlich verlangt die gesamte Tischgesellschaft, dass du eine Runde Weisswein spendierst. Was ist dir höchstwahrscheinlich passiert?",
+          "answer": "Das Brot ist von der Gabel ins Fondue gefallen"
+        },
+        {
+          "points": 200,
+          "question": "Nach seinem ersten Wimbledon-Sieg bekam Roger Federer 2003 in Gstaad ein Geschenk namens Juliette. Was war Juliette?",
+          "answer": "Eine Kuh"
+        },
+        {
+          "points": 300,
+          "question": "Etikett nach hinten drehen! Welche Zutat macht genau 35 Prozent von Rivella Rot aus?",
+          "answer": "Milchserum"
+        },
+        {
+          "points": 400,
+          "question": "Handys und Portemonnaies weg! Auf welcher aktuellen Schweizer Banknote ist eine Hand mit einem Dirigentenstab abgebildet?",
+          "answer": "Auf der 10-Franken-Note"
+        },
+        {
+          "points": 500,
+          "question": "In Basel schwimmen nach Feierabend sogar Hemd und Hose den Rhein hinunter. Wie heisst der typische Basler Schwimmsack, in dem beides trocken bleibt?",
+          "answer": "Wickelfisch"
+        }
+      ]
+    },
+    {
+      "name": "Die Welt der Tiere",
+      "questions": [
+        {
+          "points": 100,
+          "question": "Ein Flusspferd markiert sein Revier, indem es seinen Kot möglichst weit in der Umgebung verteilt. Welchen Körperteil benutzt es dabei als Propeller?",
+          "answer": "Den Schwanz"
+        },
+        {
+          "points": 200,
+          "question": "Ein Giraffenmännchen möchte herausfinden, ob ein Weibchen paarungsbereit ist. Was nimmt es dafür in den Mund?",
+          "answer": "Den Urin des Weibchens"
+        },
+        {
+          "points": 300,
+          "question": "Ein Schmetterlingsweibchen landet auf einem Blatt und probiert, ob es als Futter für seine späteren Raupen taugt. Mit welchem Körperteil schmeckt es dabei?",
+          "answer": "Mit den Füssen"
+        },
+        {
+          "points": 400,
+          "question": "Was passiert bei manchen Tiefsee-Anglerfischen mit dem Männchen, nachdem es seine Partnerin gefunden und sich an ihr festgebissen hat?",
+          "answer": "Es verwächst dauerhaft mit dem Weibchen"
+        },
+        {
+          "points": 500,
+          "question": "In einem australischen Zoo sind die Guetzli verschwunden. Die Fingerabdrücke auf der Dose sehen fast aus wie die eines Menschen. Welches Beuteltier gehört auf die Verdächtigenliste?",
+          "answer": "Der Koala"
+        }
+      ]
+    }
+  ]
+}

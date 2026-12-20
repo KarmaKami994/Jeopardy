@@ -9,7 +9,7 @@ const libraryKey = 'meyers-sets:' + location.pathname;
 let sets = embedded.sets, selected = embedded.selected, revisions = [embedded.revision];
 let draft, editing, active, dirty, temporary = false;
 export const currentSet = () => sets[selected];
-export const originalSet = embedded.revision === 'original' ? embedded.sets[0] : null;
+export const originalSet = embedded.previousRevision === 'original' ? embedded.sets[0] : null;
 
 function feedback(message = '', error = false) {
   const node = el('feedback');
@@ -283,6 +283,17 @@ export function initSets() {
       sets = cached.sets.map(validateSet);
       selected = sets[cached.selected] ? cached.selected : 0;
       revisions = cached.revisions;
+    } else if (embedded.previousRevision && cached?.revisions.includes(embedded.previousRevision)) {
+      // Add the new round once, preserving custom sets and previous deletions.
+      const family = embedded.sets[embedded.selected];
+      sets = cached.sets.map(validateSet);
+      selected = sets.findIndex(set => JSON.stringify(set) === JSON.stringify(family));
+      if (selected < 0) {
+        const name = family.name;
+        for (let n=2; exists(family.name); n++) family.name = name + ' (' + n + ')';
+        selected = sets.push(family) - 1;
+      }
+      revisions = [...cached.revisions,embedded.revision];
     }
   } catch { /* The embedded library also works with storage disabled. */ }
   persist();

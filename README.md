@@ -2,6 +2,10 @@
 
 Version 2.1 für zwei bis sechs Teams
 
+**Wissen ist Glückssache** ist beim ersten Start vorausgewählt. Die fünf Kategorien enthalten jeweils fünf Fragen für 100 bis 500 Punkte. Die Originalrunde mit 35 Fragen bleibt über die Auswahl auf dem Startbildschirm verfügbar.
+
+Die Spielleitung kann das [Moderationsblatt mit Lösungen, Erklärungen und Sprüchen](Meyers-Jeopardy-Moderationsblatt.txt) separat auf dem Handy öffnen. Das [Fragenset als JSON](wissen-ist-glueckssache.json) ist bereits in der HTML-Datei enthalten.
+
 ## Spielen
 
 1. [index.html auf GitHub öffnen](https://github.com/KarmaKami994/Jeopardy/blob/main/index.html) und oben rechts **Download raw file** wählen.
@@ -35,7 +39,7 @@ Das Spiel speichert die Partie lokal, sofern der Browser dies zulässt. Am beste
 
 ## Änderungen am Spiel
 
-Die sieben Kategorien und 35 Fragen der Originalrunde stehen in [src/questions.js](src/questions.js). Nur für Änderungen am Programm braucht es Node.js und npm. Ein Build überschreibt die `index.html` mit der Originalrunde. Sichere eigene Sets vorher als separate HTML-Datei oder JSON.
+Die sieben Kategorien und 35 Fragen der Originalrunde stehen in [src/questions.js](src/questions.js). Nur für Änderungen am Programm braucht es Node.js und npm. Ein Build erzeugt die `index.html` mit beiden mitgelieferten Runden neu. Sichere eigene Sets vorher als separate HTML-Datei oder JSON.
 
 ```sh
 npm ci
